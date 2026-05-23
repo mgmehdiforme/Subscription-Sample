@@ -7,25 +7,25 @@ namespace JourneyMentor.Core.Application.Handlers;
 public class CancelSubscriptionCommandHandler : IRequestHandler<CancelSubscriptionCommand>
 {
     private readonly ISubscriptionRepository _subscriptionRepository;
+    private readonly IApplicationDbContext _context;
 
-    public CancelSubscriptionCommandHandler(ISubscriptionRepository subscriptionRepository)
+    public CancelSubscriptionCommandHandler(ISubscriptionRepository subscriptionRepository, IApplicationDbContext context)
     {
         _subscriptionRepository = subscriptionRepository;
+        _context = context;
     }
 
     public async Task Handle(CancelSubscriptionCommand request, CancellationToken cancellationToken)
     {
-        // In a real application, you would get the subscription from the database
-        // var subscription = await _subscriptionRepository.GetByIdAsync(request.SubscriptionId, cancellationToken);
-        // if (subscription == null)
-        // {
-        //     throw new Exception("Subscription not found");
-        // }
+        var subscription = await _subscriptionRepository.GetByIdAsync(request.SubscriptionId, cancellationToken);
+        if (subscription == null)
+        {
+            throw new Exception("Subscription not found");
+        }
 
-        // subscription.Cancel();
+        subscription.Cancel();
 
-        // await _subscriptionRepository.UpdateAsync(subscription, cancellationToken);
-        // await _subscriptionRepository.UnitOfWork.SaveChangesAsync(cancellationToken);
-        await Task.CompletedTask; // Placeholder
+        await _subscriptionRepository.UpdateAsync(subscription, cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
     }
 }
