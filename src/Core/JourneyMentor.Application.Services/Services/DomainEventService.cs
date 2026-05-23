@@ -2,7 +2,7 @@ using MediatR;
 using JourneyMentor.Core.Application.Interfaces;
 using JourneyMentor.Core.Domain.Events;
 
-namespace JourneyMentor.Infrastructure.Persistence.Services;
+namespace JourneyMentor.Application.Services.Services;
 
 public class DomainEventService : IDomainEventService
 {
