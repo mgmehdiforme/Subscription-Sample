@@ -10,11 +10,13 @@ public class PayInvoiceCommandHandler : IRequestHandler<PayInvoiceCommand>
 {
     private readonly IInvoiceRepository _invoiceRepository;
     private readonly IDomainEventService _domainEventService;
+    private readonly IApplicationDbContext _context;
 
-    public PayInvoiceCommandHandler(IInvoiceRepository invoiceRepository, IDomainEventService domainEventService)
+    public PayInvoiceCommandHandler(IInvoiceRepository invoiceRepository, IDomainEventService domainEventService, IApplicationDbContext context)
     {
         _invoiceRepository = invoiceRepository;
         _domainEventService = domainEventService;
+        _context = context;
     }
 
     public async Task Handle(PayInvoiceCommand request, CancellationToken cancellationToken)
@@ -28,10 +30,7 @@ public class PayInvoiceCommandHandler : IRequestHandler<PayInvoiceCommand>
         invoice.MarkAsPaid();
 
         await _invoiceRepository.UpdateAsync(invoice, cancellationToken);
-        
         await _domainEventService.Publish(new PaymentReceivedEvent(invoice.Id, invoice.Amount));
-
-        // In a real app, you would save all changes within a transaction
-        // await _invoiceRepository.UnitOfWork.SaveChangesAsync(cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
     }
 }
