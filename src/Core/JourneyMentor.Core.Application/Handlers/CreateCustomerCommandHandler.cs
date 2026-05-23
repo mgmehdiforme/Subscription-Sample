@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using MediatR;
 using JourneyMentor.Core.Application.Commands;
 using JourneyMentor.Core.Application.Interfaces;
