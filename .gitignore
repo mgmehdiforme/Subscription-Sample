@@ -62,6 +62,3 @@ paket-files/
 
 # Visual Studio Code
 .vscode/
-
-# Markdown files
-*.md
