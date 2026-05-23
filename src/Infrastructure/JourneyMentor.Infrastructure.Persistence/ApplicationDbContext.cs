@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using JourneyMentor.Core.Application.Interfaces;
 using JourneyMentor.Core.Domain.Models;
 
 namespace JourneyMentor.Infrastructure.Persistence;
