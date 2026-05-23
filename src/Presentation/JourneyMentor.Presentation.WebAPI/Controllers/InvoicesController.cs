@@ -17,9 +17,9 @@ public class InvoicesController : ControllerBase
     }
 
     [HttpPost("{id}/pay")]
-    public async Task<IActionResult> PayInvoice(Guid id)
+    public async Task<IActionResult> PayInvoice(Guid id, [FromBody] Guid idempotencyKey)
     {
-        await _mediator.Send(new PayInvoiceCommand(id));
+        await _mediator.Send(new PayInvoiceCommand(id, idempotencyKey));
         return NoContent();
     }
 

@@ -23,9 +23,9 @@ public class SubscriptionsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public async Task<IActionResult> CancelSubscription(Guid id)
+    public async Task<IActionResult> CancelSubscription(Guid id, [FromBody] Guid idempotencyKey)
     {
-        await _mediator.Send(new CancelSubscriptionCommand(id));
+        await _mediator.Send(new CancelSubscriptionCommand(id, idempotencyKey));
         return NoContent();
     }
 }
