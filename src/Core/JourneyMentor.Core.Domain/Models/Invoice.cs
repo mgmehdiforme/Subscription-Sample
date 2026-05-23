@@ -6,7 +6,7 @@ public enum InvoiceStatus
     Paid
 }
 
-public class Invoice
+public class Invoice : AggregateRoot
 {
     public Guid Id { get; private set; }
     public Guid SubscriptionId { get; private set; }
@@ -19,6 +19,8 @@ public class Invoice
         SubscriptionId = subscriptionId;
         Amount = amount;
         Status = InvoiceStatus.Unpaid;
+
+        AddDomainEvent(new InvoiceGeneratedEvent(Id));
     }
 
     public static Invoice Create(Guid subscriptionId, decimal amount)
@@ -35,5 +37,7 @@ public class Invoice
             throw new InvalidOperationException("Invoice is already paid.");
         }
         Status = InvoiceStatus.Paid;
+
+        AddDomainEvent(new PaymentReceivedEvent(Id, Amount));
     }
 }

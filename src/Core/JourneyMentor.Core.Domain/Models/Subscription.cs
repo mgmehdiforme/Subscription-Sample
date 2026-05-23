@@ -6,7 +6,7 @@ public enum SubscriptionStatus
     Canceled
 }
 
-public class Subscription
+public class Subscription : AggregateRoot
 {
     public Guid Id { get; private set; }
     public Guid CustomerId { get; private set; }
@@ -17,6 +17,8 @@ public class Subscription
         Id = id;
         CustomerId = customerId;
         Status = SubscriptionStatus.Active;
+
+        AddDomainEvent(new SubscriptionActivatedEvent(Id));
     }
 
     public static Subscription Create(Guid customerId)

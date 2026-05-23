@@ -1,6 +1,6 @@
 namespace JourneyMentor.Core.Domain.Models;
 
-public class Customer
+public class Customer : AggregateRoot
 {
     public Guid Id { get; private set; }
     public string Email { get; private set; }
