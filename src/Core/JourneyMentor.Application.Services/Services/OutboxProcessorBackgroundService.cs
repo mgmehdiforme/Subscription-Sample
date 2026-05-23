@@ -9,6 +9,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 
 namespace JourneyMentor.Application.Services.Services;
