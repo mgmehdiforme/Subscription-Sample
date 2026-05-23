@@ -24,12 +24,13 @@ public class ApplicationDbContext : DbContext
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        var domainEvents = ChangeTracker
+        var aggregates = ChangeTracker
             .Entries<JourneyMentor.Core.Domain.Models.AggregateRoot>()
             .Select(e => e.Entity)
             .Where(e => e.DomainEvents.Any())
-            .SelectMany(e => e.DomainEvents)
             .ToList();
+
+        var domainEvents = aggregates.SelectMany(e => e.DomainEvents).ToList();
 
         var outboxMessages = domainEvents.Select(domainEvent =>
         {
@@ -48,7 +49,7 @@ public class ApplicationDbContext : DbContext
 
         await OutboxMessages.AddRangeAsync(outboxMessages, cancellationToken);
 
-        domainEvents.ForEach(e => e.ClearDomainEvents());
+        aggregates.ForEach(e => e.ClearDomainEvents());
 
         return await base.SaveChangesAsync(cancellationToken);
     }
