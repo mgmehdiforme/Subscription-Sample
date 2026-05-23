@@ -36,6 +36,6 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
-app.MapControllers();
+builder.Services.AddHostedService<BillingCycleBackgroundService>();
 
 app.Run();
