@@ -13,6 +13,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Subscription> Subscriptions { get; set; }
     public DbSet<Invoice> Invoices { get; set; }
     public DbSet<OutboxMessage> OutboxMessages { get; set; }
+    public DbSet<ProcessedCommand> ProcessedCommands { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,6 +21,7 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Subscription>().HasKey(s => s.Id);
         modelBuilder.Entity<Invoice>().HasKey(i => i.Id);
         modelBuilder.Entity<OutboxMessage>().HasKey(om => om.Id);
+        modelBuilder.Entity<ProcessedCommand>().HasKey(pc => pc.Id);
     }
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
