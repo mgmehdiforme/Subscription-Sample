@@ -11,18 +11,18 @@ public class CreateSubscriptionCommandHandler : IRequestHandler<CreateSubscripti
     private readonly ICustomerRepository _customerRepository;
     private readonly ISubscriptionRepository _subscriptionRepository;
     private readonly IInvoiceRepository _invoiceRepository;
-    private readonly IDomainEventService _domainEventService;
+    private readonly IApplicationDbContext _context;
 
     public CreateSubscriptionCommandHandler(
         ICustomerRepository customerRepository,
         ISubscriptionRepository subscriptionRepository,
         IInvoiceRepository invoiceRepository,
-        IDomainEventService domainEventService)
+        IApplicationDbContext context)
     {
         _customerRepository = customerRepository;
         _subscriptionRepository = subscriptionRepository;
         _invoiceRepository = invoiceRepository;
-        _domainEventService = domainEventService;
+        _context = context;
     }
 
     public async Task<Guid> Handle(CreateSubscriptionCommand request, CancellationToken cancellationToken)
@@ -39,11 +39,7 @@ public class CreateSubscriptionCommandHandler : IRequestHandler<CreateSubscripti
         var invoice = Invoice.Create(subscription.Id, 10); // Assuming a fixed amount for simplicity
         await _invoiceRepository.AddAsync(invoice, cancellationToken);
 
-        await _domainEventService.Publish(new SubscriptionActivatedEvent(subscription.Id));
-        await _domainEventService.Publish(new InvoiceGeneratedEvent(invoice.Id));
-        
-        // In a real app, you would save all changes within a transaction
-        // await _customerRepository.UnitOfWork.SaveChangesAsync(cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
 
         return subscription.Id;
     }

@@ -9,13 +9,11 @@ namespace JourneyMentor.Core.Application.Handlers;
 public class PayInvoiceCommandHandler : IRequestHandler<PayInvoiceCommand>
 {
     private readonly IInvoiceRepository _invoiceRepository;
-    private readonly IDomainEventService _domainEventService;
     private readonly IApplicationDbContext _context;
 
-    public PayInvoiceCommandHandler(IInvoiceRepository invoiceRepository, IDomainEventService domainEventService, IApplicationDbContext context)
+    public PayInvoiceCommandHandler(IInvoiceRepository invoiceRepository, IApplicationDbContext context)
     {
         _invoiceRepository = invoiceRepository;
-        _domainEventService = domainEventService;
         _context = context;
     }
 
@@ -30,7 +28,6 @@ public class PayInvoiceCommandHandler : IRequestHandler<PayInvoiceCommand>
         invoice.MarkAsPaid();
 
         await _invoiceRepository.UpdateAsync(invoice, cancellationToken);
-        await _domainEventService.Publish(new PaymentReceivedEvent(invoice.Id, invoice.Amount));
         await _context.SaveChangesAsync(cancellationToken);
     }
 }
