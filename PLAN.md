@@ -17,10 +17,10 @@ This file outlines the detailed plan for the project.
 -   [X] Implement the `Subscription` aggregate in the Domain layer.
 -   [X] Implement the `Invoice` aggregate in the Domain layer.
 -   [X] Implement the required Domain Events.
+-   [X] Write unit tests for the domain logic.
 
 ## Next Session
 
--   [ ] Write unit tests for the domain logic.
 -   [ ] Implement CQRS in the Application layer.
 -   [ ] Implement the API endpoints in the Presentation layer.
 -   [ ] Implement persistence with EF Core InMemory.
