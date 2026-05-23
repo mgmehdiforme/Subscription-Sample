@@ -1,3 +1,4 @@
+using JourneyMentor.Core.Application.Interfaces;
 using MediatR;
 
 namespace JourneyMentor.Core.Application.Commands;
