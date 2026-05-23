@@ -17,9 +17,9 @@ public class CustomerTests
         var customer = Customer.Create(email, name);
 
         // Assert
-        Assert.IsNotNull(customer);
-        Assert.AreEqual(email, customer.Email);
-        Assert.AreEqual(name, customer.Name);
-        Assert.AreNotEqual(Guid.Empty, customer.Id);
+        Assert.That(customer, Is.Not.Null);
+        Assert.That(customer.Email, Is.EqualTo(email));
+        Assert.That(customer.Name, Is.EqualTo(name));
+        Assert.That(customer.Id, Is.Not.EqualTo(Guid.Empty));
     }
 }
