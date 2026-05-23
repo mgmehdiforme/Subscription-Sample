@@ -18,6 +18,13 @@ public class SubscriptionRepository : ISubscriptionRepository
         return await _context.Subscriptions.FindAsync(new object[] { id }, cancellationToken);
     }
 
+    public async Task<IEnumerable<Subscription>> GetAllActiveSubscriptionsAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Subscriptions
+            .Where(s => s.Status == SubscriptionStatus.Active)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task AddAsync(Subscription subscription, CancellationToken cancellationToken = default)
     {
         await _context.Subscriptions.AddAsync(subscription, cancellationToken);

@@ -33,15 +33,11 @@ public class BillingCycleBackgroundService : BackgroundService
                 var subscriptionRepository = scope.ServiceProvider.GetRequiredService<ISubscriptionRepository>();
                 var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
 
-                // In a real application, you would fetch all active subscriptions
-                // For now, this is a placeholder. Logic for generating invoices needs to be added here.
-
-                // Example: Generate an invoice for an arbitrary subscription if it exists
-                // var subscriptions = await subscriptionRepository.GetAllActiveSubscriptions(stoppingToken);
-                // foreach (var subscription in subscriptions)
-                // {
-                //     await mediator.Send(new GenerateInvoiceCommand(subscription.Id), stoppingToken);
-                // }
+                var subscriptions = await subscriptionRepository.GetAllActiveSubscriptionsAsync(stoppingToken);
+                foreach (var subscription in subscriptions)
+                {
+                    await mediator.Send(new GenerateInvoiceCommand(subscription.Id), stoppingToken);
+                }
             }
 
             await Task.Delay(TimeSpan.FromMinutes(1), stoppingToken); // Run every minute for testing
