@@ -1,5 +1,6 @@
 using MediatR;
 using JourneyMentor.Core.Application.Commands;
+using JourneyMentor.Core.Application.Interfaces;
 using JourneyMentor.Core.Domain.Models;
 
 namespace JourneyMentor.Core.Application.Handlers;
