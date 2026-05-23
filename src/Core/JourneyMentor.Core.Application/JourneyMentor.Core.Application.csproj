@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\JourneyMentor.Core.Domain\JourneyMentor.Core.Domain.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\JourneyMentor.Infrastructure.Persistence\JourneyMentor.Infrastructure.Persistence.csproj" />
   </ItemGroup>
 
   <ItemGroup>
