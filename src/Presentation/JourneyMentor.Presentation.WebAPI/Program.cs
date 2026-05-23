@@ -11,7 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseInMemoryDatabase("JourneyMentorDb"));
+    options.UseInMemoryDatabase("JourneyMentorDb"), ServiceLifetime.Singleton);
 
 builder.Services.AddScoped<IApplicationDbContext, ApplicationDbContext>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
