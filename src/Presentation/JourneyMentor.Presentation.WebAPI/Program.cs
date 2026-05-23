@@ -3,6 +3,8 @@ using JourneyMentor.Infrastructure.Persistence;
 using JourneyMentor.Infrastructure.Persistence.Repositories;
 using JourneyMentor.Application.Services.Services;
 using Microsoft.EntityFrameworkCore;
+using JourneyMentor.Core.Application.Behaviors;
+using MediatR;
 using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
