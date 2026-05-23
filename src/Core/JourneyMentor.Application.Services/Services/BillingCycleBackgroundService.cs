@@ -3,6 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using JourneyMentor.Core.Application.Commands;
 using JourneyMentor.Core.Application.Interfaces;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace JourneyMentor.Application.Services.Services;
 

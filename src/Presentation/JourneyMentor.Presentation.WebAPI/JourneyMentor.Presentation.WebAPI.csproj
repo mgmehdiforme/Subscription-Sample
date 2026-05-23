@@ -14,6 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Infrastructure\JourneyMentor.Infrastructure.Persistence\JourneyMentor.Infrastructure.Persistence.csproj" />
     <ProjectReference Include="..\..\Core\JourneyMentor.Core.Application\JourneyMentor.Core.Application.csproj" />
+    <ProjectReference Include="..\..\Core\JourneyMentor.Application.Services\JourneyMentor.Application.Services.csproj" />
   </ItemGroup>
 
 </Project>
