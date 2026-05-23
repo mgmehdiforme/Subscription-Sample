@@ -31,7 +31,7 @@ public class IdempotencyBehavior<TRequest, TResponse> : IPipelineBehavior<TReque
         var processedCommand = await _dbContext.ProcessedCommands.FindAsync(new object[] { idempotencyKey }, cancellationToken);
         if (processedCommand != null)
         {
-            _logger.LogInformation("Command with idempotency key {IdempotencyKey} has already been processed.", idempotencyKey);
+            _logger.LogInformation("Command with idempotency key {IdempotencyKey} has already been processed at {ProcessedOn}. Returning default response.", idempotencyKey, processedCommand.ProcessedOn);
             return default!; // Or throw a specific exception
         }
 
