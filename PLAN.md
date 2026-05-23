@@ -27,4 +27,4 @@ This file outlines the detailed plan for the project.
 
 -   [X] Implement a background job for the billing cycle.
 -   [X] Implement the outbox pattern for reliable eventing.
--   [ ] Ensure commands are idempotent.
+-   [X] Ensure commands are idempotent.
