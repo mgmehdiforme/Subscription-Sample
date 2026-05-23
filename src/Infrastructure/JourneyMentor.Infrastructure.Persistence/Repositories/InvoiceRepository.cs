@@ -6,9 +6,9 @@ namespace JourneyMentor.Infrastructure.Persistence.Repositories;
 
 public class InvoiceRepository : IInvoiceRepository
 {
-    private readonly ApplicationDbContext _context;
+    private readonly IApplicationDbContext _context;
 
-    public InvoiceRepository(ApplicationDbContext context)
+    public InvoiceRepository(IApplicationDbContext context)
     {
         _context = context;
     }
