@@ -1,7 +1,7 @@
 using JourneyMentor.Core.Application.Interfaces;
 using JourneyMentor.Infrastructure.Persistence;
 using JourneyMentor.Infrastructure.Persistence.Repositories;
-using JourneyMentor.Infrastructure.Persistence.Services;
+using JourneyMentor.Application.Services.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 

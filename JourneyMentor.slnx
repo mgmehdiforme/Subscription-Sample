@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/Core/">
+    <Project Path="src/Core/JourneyMentor.Application.Services/JourneyMentor.Application.Services.csproj" />
     <Project Path="src/Core/JourneyMentor.Core.Application/JourneyMentor.Core.Application.csproj" />
     <Project Path="src/Core/JourneyMentor.Core.Domain/JourneyMentor.Core.Domain.csproj" />
   </Folder>
