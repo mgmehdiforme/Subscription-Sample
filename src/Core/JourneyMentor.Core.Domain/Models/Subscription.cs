@@ -1,3 +1,5 @@
+using JourneyMentor.Core.Domain.Events;
+
 namespace JourneyMentor.Core.Domain.Models;
 
 public enum SubscriptionStatus
