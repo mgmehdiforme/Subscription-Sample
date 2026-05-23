@@ -23,9 +23,9 @@ public class CustomersController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public IActionResult GetCustomerById(Guid id)
+    public async Task<IActionResult> GetCustomerById(Guid id)
     {
-        // In a real app, you would have a query to get the customer by id
-        return Ok();
+        var customer = await _mediator.Send(new GetCustomerByIdQuery(id));
+        return customer != null ? Ok(customer) : NotFound();
     }
 }
