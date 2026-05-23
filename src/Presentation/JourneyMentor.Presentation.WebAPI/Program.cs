@@ -36,6 +36,7 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
+builder.Services.AddHostedService<OutboxProcessorBackgroundService>();
 builder.Services.AddHostedService<BillingCycleBackgroundService>();
 
 app.Run();
