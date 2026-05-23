@@ -6,18 +6,27 @@ namespace JourneyMentor.Core.Application.Handlers;
 
 public class GetInvoicesQueryHandler : IRequestHandler<GetInvoicesQuery, IEnumerable<InvoiceDto>>
 {
-    // In a real application, you would inject a DbContext or a specific read-only repository
-    // private readonly IApplicationDbContext _context;
+    private readonly IApplicationDbContext _context;
 
-    // public GetInvoicesQueryHandler(IApplicationDbContext context)
-    // {
-    //     _context = context;
-    // }
-
-    public Task<IEnumerable<InvoiceDto>> Handle(GetInvoicesQuery request, CancellationToken cancellationToken)
+    public GetInvoicesQueryHandler(IApplicationDbContext context)
     {
-        // In a real application, you would query the database directly
-        // For now, returning an empty list
-        return Task.FromResult(Enumerable.Empty<InvoiceDto>());
+        _context = context;
+    }
+
+    public async Task<IEnumerable<InvoiceDto>> Handle(GetInvoicesQuery request, CancellationToken cancellationToken)
+    {
+        var invoices = await _context.Invoices
+            .AsNoTracking()
+            .Where(i => i.Subscription.CustomerId == request.CustomerId)
+            .Select(i => new InvoiceDto
+            {
+                Id = i.Id,
+                SubscriptionId = i.SubscriptionId,
+                Amount = i.Amount,
+                Status = i.Status.ToString()
+            })
+            .ToListAsync(cancellationToken);
+
+        return invoices;
     }
 }
