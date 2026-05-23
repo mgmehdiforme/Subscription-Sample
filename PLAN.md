@@ -25,6 +25,6 @@ This file outlines the detailed plan for the project.
 
 ## Bonus Features
 
--   [ ] Implement a background job for the billing cycle.
+-   [X] Implement a background job for the billing cycle.
 -   [ ] Implement the outbox pattern for reliable eventing.
 -   [ ] Ensure commands are idempotent.
