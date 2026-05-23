@@ -8,13 +8,11 @@ namespace JourneyMentor.Core.Application.Handlers;
 
 public class CreateCustomerCommandHandler : IRequestHandler<CreateCustomerCommand, Guid>
 {
-    private readonly ICustomerRepository _customerRepository;
     private readonly IApplicationDbContext _context;
     private readonly ILogger<CreateCustomerCommandHandler> _logger;
 
-    public CreateCustomerCommandHandler(ICustomerRepository customerRepository, IApplicationDbContext context, ILogger<CreateCustomerCommandHandler> logger)
+    public CreateCustomerCommandHandler(IApplicationDbContext context, ILogger<CreateCustomerCommandHandler> logger)
     {
-        _customerRepository = customerRepository;
         _context = context;
         _logger = logger;
     }
@@ -24,7 +22,7 @@ public class CreateCustomerCommandHandler : IRequestHandler<CreateCustomerComman
         _logger.LogInformation("Creating customer with email {Email}", request.Email);
         var customer = Customer.Create(request.Email, request.Name);
 
-        await _customerRepository.AddAsync(customer, cancellationToken);
+        await _context.Customers.AddAsync(customer, cancellationToken);
         var result = await _context.SaveChangesAsync(cancellationToken);
         _logger.LogInformation("{Result} records saved to the database.", result);
 
