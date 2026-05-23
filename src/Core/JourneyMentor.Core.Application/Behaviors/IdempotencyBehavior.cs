@@ -1,7 +1,6 @@
 using MediatR;
 using Microsoft.Extensions.Logging;
 using JourneyMentor.Core.Application.Interfaces;
-using JourneyMentor.Infrastructure.Persistence;
 using JourneyMentor.Core.Domain.Models;
 using System;
 using System.Threading;
