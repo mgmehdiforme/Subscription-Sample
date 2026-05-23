@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Core/">
+    <Project Path="src/Core/JourneyMentor.Core.Application/JourneyMentor.Core.Application.csproj" />
+    <Project Path="src/Core/JourneyMentor.Core.Domain/JourneyMentor.Core.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/JourneyMentor.Infrastructure.Persistence/JourneyMentor.Infrastructure.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/src/Presentation/">
+    <Project Path="src/Presentation/JourneyMentor.Presentation.WebAPI/JourneyMentor.Presentation.WebAPI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JourneyMentor.Core.Domain.UnitTests/JourneyMentor.Core.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>
