@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using JourneyMentor.Core.Application.Commands;
+using JourneyMentor.Core.Application.Queries;
 
 namespace JourneyMentor.Presentation.WebAPI.Controllers;
 
