@@ -11,10 +11,10 @@ namespace JourneyMentor.Core.Application.Behaviors;
 
 public class IdempotencyBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse> where TRequest : IRequest<TResponse>
 {
-    private readonly ApplicationDbContext _dbContext;
+    private readonly IApplicationDbContext _dbContext;
     private readonly ILogger<IdempotencyBehavior<TRequest, TResponse>> _logger;
 
-    public IdempotencyBehavior(ApplicationDbContext dbContext, ILogger<IdempotencyBehavior<TRequest, TResponse>> logger)
+    public IdempotencyBehavior(IApplicationDbContext dbContext, ILogger<IdempotencyBehavior<TRequest, TResponse>> logger)
     {
         _dbContext = dbContext;
         _logger = logger;
