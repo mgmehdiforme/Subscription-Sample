@@ -21,4 +21,35 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Invoice>().HasKey(i => i.Id);
         modelBuilder.Entity<OutboxMessage>().HasKey(om => om.Id);
     }
+
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        var domainEvents = ChangeTracker
+            .Entries<JourneyMentor.Core.Domain.Models.AggregateRoot>()
+            .Select(e => e.Entity)
+            .Where(e => e.DomainEvents.Any())
+            .SelectMany(e => e.DomainEvents)
+            .ToList();
+
+        var outboxMessages = domainEvents.Select(domainEvent =>
+        {
+            var outboxMessage = new OutboxMessage
+            {
+                Id = Guid.NewGuid(),
+                OccurredOn = DateTime.UtcNow,
+                Type = domainEvent.GetType().Name,
+                Content = Newtonsoft.Json.JsonConvert.SerializeObject(domainEvent, new Newtonsoft.Json.JsonSerializerSettings
+                {
+                    TypeNameHandling = Newtonsoft.Json.TypeNameHandling.All
+                })
+            };
+            return outboxMessage;
+        }).ToList();
+
+        await OutboxMessages.AddRangeAsync(outboxMessages, cancellationToken);
+
+        domainEvents.ForEach(e => e.ClearDomainEvents());
+
+        return await base.SaveChangesAsync(cancellationToken);
+    }
 }
