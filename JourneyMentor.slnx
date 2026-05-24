@@ -12,6 +12,7 @@
     <Project Path="src/Presentation/JourneyMentor.Presentation.WebAPI/JourneyMentor.Presentation.WebAPI.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/JourneyMentor.Core.Application.UnitTests/JourneyMentor.Core.Application.UnitTests.csproj" />
     <Project Path="tests/JourneyMentor.Core.Domain.UnitTests/JourneyMentor.Core.Domain.UnitTests.csproj" />
   </Folder>
 </Solution>
