@@ -5,7 +5,7 @@ using JourneyMentor.Core.Application.Handlers;
 using JourneyMentor.Core.Application.Interfaces;
 using JourneyMentor.Core.Domain.Models;
 
-namespace JourneyMentor.Core.Application.UnitTests.Handlers;
+using Microsoft.Extensions.Logging;
 
 [TestFixture]
 public class PayInvoiceCommandHandlerTests
