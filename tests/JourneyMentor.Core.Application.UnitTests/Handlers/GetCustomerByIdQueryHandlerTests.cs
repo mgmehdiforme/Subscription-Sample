@@ -11,6 +11,8 @@ using System.Threading;
 using System.Collections.Generic;
 using System.Linq;
 
+using MockQueryable.Moq;
+
 namespace JourneyMentor.Core.Application.UnitTests.Handlers;
 
 [TestFixture]
@@ -34,15 +36,10 @@ public class GetCustomerByIdQueryHandlerTests
         // Arrange
         var customerId = Guid.NewGuid();
         var customer = Customer.Create("test@example.com", "Test Customer");
-        // Manually set ID as Create method generates it randomly
         typeof(Customer).GetProperty(nameof(Customer.Id))?.SetValue(customer, customerId);
 
-        var customers = new List<Customer> { customer }.AsQueryable();
-        var mockSet = new Mock<DbSet<Customer>>();
-        mockSet.As<IQueryable<Customer>>().Setup(m => m.Provider).Returns(customers.Provider);
-        mockSet.As<IQueryable<Customer>>().Setup(m => m.Expression).Returns(customers.Expression);
-        mockSet.As<IQueryable<Customer>>().Setup(m => m.ElementType).Returns(customers.ElementType);
-        mockSet.As<IQueryable<Customer>>().Setup(m => m.GetEnumerator()).Returns(customers.GetEnumerator());
+        var customers = new List<Customer> { customer };
+        var mockSet = customers.AsQueryable().BuildMockDbSet();
 
         _contextMock.Setup(c => c.Customers).Returns(mockSet.Object);
 
@@ -63,12 +60,8 @@ public class GetCustomerByIdQueryHandlerTests
     {
         // Arrange
         var customerId = Guid.NewGuid();
-        var customers = new List<Customer>().AsQueryable();
-        var mockSet = new Mock<DbSet<Customer>>();
-        mockSet.As<IQueryable<Customer>>().Setup(m => m.Provider).Returns(customers.Provider);
-        mockSet.As<IQueryable<Customer>>().Setup(m => m.Expression).Returns(customers.Expression);
-        mockSet.As<IQueryable<Customer>>().Setup(m => m.ElementType).Returns(customers.ElementType);
-        mockSet.As<IQueryable<Customer>>().Setup(m => m.GetEnumerator()).Returns(customers.GetEnumerator());
+        var customers = new List<Customer>();
+        var mockSet = customers.AsQueryable().BuildMockDbSet();
 
         _contextMock.Setup(c => c.Customers).Returns(mockSet.Object);
 
