@@ -12,6 +12,7 @@ public class CancelSubscriptionCommandHandlerTests
 {
     private Mock<ISubscriptionRepository> _subscriptionRepositoryMock;
     private Mock<IApplicationDbContext> _contextMock;
+    private Mock<ILogger<CancelSubscriptionCommandHandler>> _loggerMock;
     private CancelSubscriptionCommandHandler _handler;
 
     [SetUp]
@@ -19,7 +20,8 @@ public class CancelSubscriptionCommandHandlerTests
     {
         _subscriptionRepositoryMock = new Mock<ISubscriptionRepository>();
         _contextMock = new Mock<IApplicationDbContext>();
-        _handler = new CancelSubscriptionCommandHandler(_subscriptionRepositoryMock.Object, _contextMock.Object);
+        _loggerMock = new Mock<ILogger<CancelSubscriptionCommandHandler>>();
+        _handler = new CancelSubscriptionCommandHandler(_subscriptionRepositoryMock.Object, _contextMock.Object, _loggerMock.Object);
     }
 
     [Test]

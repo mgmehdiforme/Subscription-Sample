@@ -12,6 +12,7 @@ public class PayInvoiceCommandHandlerTests
 {
     private Mock<IInvoiceRepository> _invoiceRepositoryMock;
     private Mock<IApplicationDbContext> _contextMock;
+    private Mock<ILogger<PayInvoiceCommandHandler>> _loggerMock;
     private PayInvoiceCommandHandler _handler;
 
     [SetUp]
@@ -19,7 +20,8 @@ public class PayInvoiceCommandHandlerTests
     {
         _invoiceRepositoryMock = new Mock<IInvoiceRepository>();
         _contextMock = new Mock<IApplicationDbContext>();
-        _handler = new PayInvoiceCommandHandler(_invoiceRepositoryMock.Object, _contextMock.Object);
+        _loggerMock = new Mock<ILogger<PayInvoiceCommandHandler>>();
+        _handler = new PayInvoiceCommandHandler(_invoiceRepositoryMock.Object, _contextMock.Object, _loggerMock.Object);
     }
 
     [Test]
