@@ -35,11 +35,10 @@ public class GetCustomerByIdQueryHandlerTests
         // Arrange
         var customerId = Guid.NewGuid();
         var customer = Customer.Create("test@example.com", "Test Customer");
-        // Manually set ID as Create method generates it randomly
         typeof(Customer).GetProperty(nameof(Customer.Id))?.SetValue(customer, customerId);
 
-        var customers = new List<Customer> { customer }.AsQueryable();
-        var mockSet = customers.AsQueryable().BuildMockDbSet();
+        var customers = new List<Customer> { customer };
+        var mockSet = customers.BuildMockDbSet();
 
         _contextMock.Setup(c => c.Customers).Returns(mockSet.Object);
 
@@ -60,8 +59,8 @@ public class GetCustomerByIdQueryHandlerTests
     {
         // Arrange
         var customerId = Guid.NewGuid();
-        var customers = new List<Customer>().AsQueryable();
-        var mockSet = customers.AsQueryable().BuildMockDbSet();
+        var customers = new List<Customer>();
+        var mockSet = customers.BuildMockDbSet();
 
         _contextMock.Setup(c => c.Customers).Returns(mockSet.Object);
 
