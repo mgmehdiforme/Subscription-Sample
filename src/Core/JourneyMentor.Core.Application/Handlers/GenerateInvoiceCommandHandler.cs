@@ -11,13 +11,15 @@ public class GenerateInvoiceCommandHandler : IRequestHandler<GenerateInvoiceComm
 {
     private readonly IInvoiceRepository _invoiceRepository;
     private readonly ISubscriptionRepository _subscriptionRepository;
+    private readonly IApplicationDbContext _context;
     private readonly ILogger<GenerateInvoiceCommandHandler> _logger;
 
-    public GenerateInvoiceCommandHandler(IInvoiceRepository invoiceRepository, ISubscriptionRepository subscriptionRepository, ILogger<GenerateInvoiceCommandHandler> logger)
+    public GenerateInvoiceCommandHandler(IInvoiceRepository invoiceRepository, ISubscriptionRepository subscriptionRepository, ILogger<GenerateInvoiceCommandHandler> logger, IApplicationDbContext context)
     {
         _invoiceRepository = invoiceRepository;
         _subscriptionRepository = subscriptionRepository;
         _logger = logger;
+        _context = context;
     }
 
     public async Task Handle(GenerateInvoiceCommand request, CancellationToken cancellationToken)
@@ -32,5 +34,8 @@ public class GenerateInvoiceCommandHandler : IRequestHandler<GenerateInvoiceComm
 
         var invoice = Invoice.Create(request.SubscriptionId, 10); // Assuming a fixed amount
         await _invoiceRepository.AddAsync(invoice, cancellationToken);
+
+        var result = await _context.SaveChangesAsync(cancellationToken);
+        _logger.LogInformation("{Result} records saved to the database.", result);
     }
 }
