@@ -1,33 +1,68 @@
-# JourneyMentor Subscription Service
+# Senior C# Challenge: Subscription Billing System
 
-This is a sample subscription management service built with .NET, following Clean Architecture principles.
+This repository contains the solution for the Senior C# Challenge, which involves building a Subscription Billing System using Domain-Driven Design (DDD), Clean Architecture, and CQRS.
 
-## Features
+## Core Requirements Checklist
 
-*   **Customer Management:** Create and retrieve customer information.
-*   **Subscription Management:** Create and cancel subscriptions for customers.
-*   **Invoice Generation:** Automatically generates invoices for active subscriptions.
-*   **Payments:** Process invoice payments.
-*   **Background Processing:** Uses background services for tasks like processing domain events (Outbox pattern) and handling billing cycles.
+This checklist outlines the requirements from the challenge and their implementation status in this project.
 
-## Architecture
+### Domain (DDD)
+- [x] Model Customer, Subscription, Invoice as Aggregates
+- [x] Use Entities, Value Objects, enforce invariants
 
-The project is structured using **Clean Architecture**, which separates concerns and makes the system more maintainable and testable.
+### Business Rules
+- [x] Activating a subscription generates first invoice
+- [x] Each billing cycle generates new invoice
+- [x] Paying invoice marks it as Paid
+- [x] Canceling subscription stops future invoices (history remains)
+- [x] Invoice cannot be paid twice
 
-*   **`Core` Layer:** Contains the domain models, application logic (CQRS commands/queries), and interfaces.
-    *   `JourneyMentor.Core.Domain`: Contains the domain entities, aggregates, and domain events.
-    *   `JourneyMentor.Core.Application`: Implements the application logic using MediatR for a CQRS pattern. It contains command and query handlers, validation, and application-level services.
-*   **`Infrastructure` Layer:** Contains the implementation of the interfaces defined in the Core layer.
-    *   `JourneyMentor.Infrastructure.Persistence`: Implements data access using Entity Framework Core.
-*   **`Presentation` Layer:** The entry point to the application.
-    *   `JourneyMentor.Presentation.WebAPI`: An ASP.NET Core Web API that exposes the application's functionality via a RESTful interface.
+### Architecture
+- [x] Clean Architecture (strict boundaries)
+- [x] CQRS (Commands & Queries separation)
+- [x] No anemic domain model
 
-### Key Concepts Used
+### Domain Events
+- [x] `SubscriptionActivated`
+- [x] `InvoiceGenerated`
+- [x] `PaymentReceived`
 
-*   **Domain-Driven Design (DDD):** The solution uses DDD concepts like Aggregates (`Customer`, `Subscription`, `Invoice`) to encapsulate business logic.
-*   **Command Query Responsibility Segregation (CQRS):** MediatR is used to separate commands (write operations) from queries (read operations).
-*   **Outbox Pattern:** Ensures reliable message delivery for domain events. A background service (`OutboxProcessorBackgroundService`) processes messages from an outbox table and dispatches them.
-*   **Idempotency:** The system handles duplicate requests for critical operations like payments and cancellations by using an idempotency key.
+### API (Minimal)
+- [x] Create Customer
+- [x] Create / Cancel Subscription
+- [x] Pay Invoice
+- [x] Get Invoices
+
+### Persistence
+- [x] EF Core (InMemory is OK)
+- [x] Respect aggregate boundaries
+
+### Testing
+- [x] Unit tests for domain logic
+
+### Bonus Features
+- [x] Background job for billing cycle
+- [x] Outbox pattern
+- [x] Idempotent commands
+
+## Design Decisions
+
+The solution is designed following modern software architecture best practices to ensure it is maintainable, scalable, and testable.
+
+*   **Clean Architecture:** The project is structured into `Core`, `Infrastructure`, and `Presentation` layers to enforce a clear separation of concerns.
+    *   **`Core`:** Contains all business logic, including domain models, application services (commands/queries), and interfaces. It has no dependencies on external frameworks.
+    *   **`Infrastructure`:** Implements the interfaces defined in `Core` for concerns like data access and external services.
+    *   **`Presentation`:** Exposes the application to the outside world, in this case, as a RESTful API.
+
+*   **Domain-Driven Design (DDD):** The core of the application is the rich domain model. Aggregates (`Customer`, `Subscription`, `Invoice`) encapsulate business rules and invariants, ensuring the domain logic is robust and consistent. This avoids an anemic domain model where logic is scattered in service classes.
+
+*   **Command Query Responsibility Segregation (CQRS):** The `MediatR` library is used to implement CQRS. This separates read operations (Queries) from write operations (Commands), allowing for independent optimization and scaling of each.
+
+*   **Asynchronous Communication with Domain Events:** Domain events are used to communicate between different parts of the domain in a loosely coupled way. For example, when a subscription is activated, a `SubscriptionActivatedEvent` is raised.
+
+*   **Outbox Pattern for Reliable Messaging:** To ensure that domain events are processed reliably (even if the application restarts), the Outbox pattern is implemented. Events are first saved to an `OutboxMessage` table in the same transaction as the business operation. A background service then reads these messages and dispatches them to the appropriate handlers.
+
+*   **Idempotency for Safe Retries:** Critical operations like paying an invoice or canceling a subscription are made idempotent by using an idempotency key provided by the client. A custom MediatR pipeline behavior (`IdempotencyBehavior`) checks for duplicate requests and prevents the same operation from being processed twice.
 
 ## Getting Started
 
@@ -48,7 +83,7 @@ The project is structured using **Clean Architecture**, which separates concerns
 
 ## Database
 
-The application uses an **in-memory database** for simplicity. The data will be lost when the application is stopped.
+The application uses an **in-memory database** for simplicity, as allowed by the requirements. The data will be lost when the application is stopped.
 
 ## API Endpoints
 
