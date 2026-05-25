@@ -33,23 +33,22 @@ public class GetCustomerByIdQueryHandlerTests
     public async Task Handle_Should_Return_CustomerDto_When_Customer_Found()
     {
         // Arrange
-        var customerId = Guid.NewGuid();
         var customer = Customer.Create("test@example.com", "Test Customer");
-        typeof(Customer).GetProperty(nameof(Customer.Id))?.SetValue(customer, customerId);
+        typeof(Customer).GetProperty(nameof(Customer.Id))?.SetValue(customer, customer.Id);
 
         var customers = new List<Customer> { customer };
         var mockSet = customers.BuildMockDbSet();
 
         _contextMock.Setup(c => c.Customers).Returns(mockSet.Object);
 
-        var query = new GetCustomerByIdQuery(customerId);
+        var query = new GetCustomerByIdQuery(customer.Id);
 
         // Act
         var result = await _handler.Handle(query, CancellationToken.None);
 
         // Assert
         Assert.That(result, Is.Not.Null);
-        Assert.That(result.Id, Is.EqualTo(customerId));
+        Assert.That(result.Id, Is.EqualTo(customer.Id));
         Assert.That(result.Email, Is.EqualTo(customer.Email));
         Assert.That(result.Name, Is.EqualTo(customer.Name));
     }

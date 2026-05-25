@@ -6,6 +6,7 @@ using JourneyMentor.Core.Application.Interfaces;
 using JourneyMentor.Core.Domain.Models;
 
 using Microsoft.Extensions.Logging;
+namespace JourneyMentor.Core.Application.UnitTests.Handlers;
 
 [TestFixture]
 public class CancelSubscriptionCommandHandlerTests
@@ -28,11 +29,10 @@ public class CancelSubscriptionCommandHandlerTests
     public async Task Handle_Should_Cancel_Subscription_And_Save_Changes()
     {
         // Arrange
-        var subscriptionId = Guid.NewGuid();
-        var command = new CancelSubscriptionCommand(subscriptionId, Guid.NewGuid());
         var subscription = Subscription.Create(Guid.NewGuid());
+        var command = new CancelSubscriptionCommand(subscription.Id, Guid.NewGuid());
 
-        _subscriptionRepositoryMock.Setup(r => r.GetByIdAsync(subscriptionId, CancellationToken.None)).ReturnsAsync(subscription);
+        _subscriptionRepositoryMock.Setup(r => r.GetByIdAsync(subscription.Id, CancellationToken.None)).ReturnsAsync(subscription);
 
         // Act
         await _handler.Handle(command, CancellationToken.None);

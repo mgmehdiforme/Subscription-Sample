@@ -35,11 +35,10 @@ public class CreateSubscriptionCommandHandlerTests
     public async Task Handle_Should_Create_Subscription_And_Invoice_And_Save_Changes()
     {
         // Arrange
-        var customerId = Guid.NewGuid();
-        var command = new CreateSubscriptionCommand(customerId, Guid.NewGuid());
         var customer = Customer.Create("test@example.com", "Test Customer");
+        var command = new CreateSubscriptionCommand(customer.Id, Guid.NewGuid());
         
-        _customerRepositoryMock.Setup(r => r.GetByIdAsync(customerId, CancellationToken.None)).ReturnsAsync(customer);
+        _customerRepositoryMock.Setup(r => r.GetByIdAsync(customer.Id, CancellationToken.None)).ReturnsAsync(customer);
 
         // Act
         var result = await _handler.Handle(command, CancellationToken.None);
